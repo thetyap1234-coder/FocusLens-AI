@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusLens AI | Gerçek Zamanlı Mikro-İfade & Katılım Analizörü</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot" id="statusDot"></span>
+      <h1>FocusLens <span>AI</span></h1>
+    </div>
+    <div class="api-bar">
+      <input type="text" id="apiUrlInput" value="http://127.0.0.1:8000" placeholder="Backend API URL" />
+      <button id="toggleCamBtn" class="btn primary">Kamerayı Başlat</button>
+      <button id="resetBtn" class="btn secondary">Oturumu Sıfırla</button>
+      <button id="exportBtn" class="btn outline">Rapor İndir</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="card video-section">
+      <div class="card-header">
+        <h2>Canlı Görüntü & Yüz Takibi</h2>
+        <span class="badge" id="dominantBadge">Bekleniyor...</span>
+      </div>
+      <div class="video-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+      <div class="insight-box" id="insightBox">
+        <strong>Canlı AI Önerisi:</strong>
+        <p id="insightText">Analizi başlatmak için sağ üstten "Kamerayı Başlat" butonuna tıklayın.</p>
+      </div>
+    </section>
+
+    <section class="metrics-column">
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-title">Anlık Odaklanma</span>
+          <div class="kpi-value" id="rawFocusVal">%0</div>
+          <span class="kpi-sub" id="engagementStatus">-</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-title">Ortalama Katılım (Smoothed)</span>
+          <div class="kpi-value accent" id="smoothedFocusVal">%0</div>
+          <span class="kpi-sub">Son 10 kare ortalaması</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-title">Kafa Karışıklığı Riski</span>
+          <div class="kpi-value warn" id="confusionVal">%0</div>
+          <span class="kpi-sub">Sıkılma / Zorlanma sinyali</span>
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2>Zaman Çizelgeli Katılım Eğrisi</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="focusChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card emotions-card">
+        <div class="card-header">
+          <h2>Mikro-İfade Dağılımı (7 Sınıf)</h2>
+        </div>
+        <div id="emotionBars" class="emotion-bars"></div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="captureCanvas" style="display:none;"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>

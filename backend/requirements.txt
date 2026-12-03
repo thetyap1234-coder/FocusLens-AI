@@ -1,0 +1,8 @@
+﻿fastapi
+uvicorn[standard]
+tensorflow
+mediapipe
+opencv-python-headless
+numpy
+python-multipart
+pydantic
